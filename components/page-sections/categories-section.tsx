@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import Link from "next/link";
@@ -11,17 +11,43 @@ type Card = {
 };
 
 type Category = {
+  id?: string | number | null;
   name: string;
   cards: Card[];
 };
 
 interface CategoriesSectionProps {
   categories: Category[];
+  initialCategoryId?: string;
 }
 
-const CategoriesSection: React.FC<CategoriesSectionProps> = ({ categories }) => {
+const CategoriesSection: React.FC<CategoriesSectionProps> = ({
+  categories,
+  initialCategoryId,
+}) => {
   const t = useTranslations("CategoriesSection");
-  const [activeCategory, setActiveCategory] = useState(0);
+
+  const getInitialIndex = () => {
+    if (!initialCategoryId) return 0;
+    const cleaned = decodeURIComponent(initialCategoryId)
+      .replace(/['"]/g, "")
+      .trim()
+      .toLowerCase();
+    if (!cleaned || cleaned === "all") return 0;
+
+    const foundIndex = categories.findIndex(
+      (cat) =>
+        (cat.id != null && String(cat.id).toLowerCase() === cleaned) ||
+        cat.name.toLowerCase() === cleaned
+    );
+    return foundIndex !== -1 ? foundIndex : 0;
+  };
+
+  const [activeCategory, setActiveCategory] = useState(getInitialIndex);
+
+  useEffect(() => {
+    setActiveCategory(getInitialIndex());
+  }, [initialCategoryId, categories]);
 
   if (!categories || categories.length === 0) {
     return (

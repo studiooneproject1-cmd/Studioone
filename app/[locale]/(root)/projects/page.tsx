@@ -10,13 +10,16 @@ import { PAGE_METADATA } from "@/lib/constants/metadata";
 type Locale = "en" | "ar";
 
 interface PageProps {
-  params: { locale: Locale };
+  params: Promise<{ locale: Locale }>;
+  searchParams?: Promise<{ category?: string }>;
 }
 
 export const metadata = PAGE_METADATA.projects;
 
-export default async function ProjectsPage({ params }: PageProps) {
-  const { locale } =await params;
+export default async function ProjectsPage({ params, searchParams }: PageProps) {
+  const { locale } = await params;
+  const resolvedSearchParams = searchParams ? await searchParams : undefined;
+  const categoryParam = resolvedSearchParams?.category;
   const t = await getTranslations("header");
   const rawProjects = await getProjectsByLocale(locale);
   const categories = formatCategories(rawProjects, locale);
@@ -30,7 +33,7 @@ export default async function ProjectsPage({ params }: PageProps) {
         homeText={t("home")}
       />
       <Section image={Image2.src} className="flex-row justify-between gap-8">
-        <CategoriesSection categories={categories} />
+        <CategoriesSection categories={categories} initialCategoryId={categoryParam} />
       </Section>
       <ContactUs />
     </div>

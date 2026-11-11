@@ -26,19 +26,49 @@ export const projectsColumns: ColumnDef<ProjectData>[] = [
     enableHiding: false,
   },
   {
+    accessorKey: "image",
+    header: "Image",
+    cell: ({ row }) => {
+      const image = row.getValue("image") as string;
+      const title = row.getValue("title") as string;
+      return (
+        <div className="relative w-20 h-12 rounded-lg overflow-hidden border border-gray-200 bg-gray-50 shadow-2xs shrink-0">
+          <Image
+            src={image || "/placeholder-project.png"}
+            alt={title || "project"}
+            fill
+            className="object-cover"
+            unoptimized
+          />
+        </div>
+      );
+    },
+    enableSorting: false,
+  },
+  {
     accessorKey: "title",
     header: ({ column }) => (
       <button
         onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-        className="flex items-center gap-1 cursor-pointer"
+        className="flex items-center gap-1 cursor-pointer font-semibold text-gray-700 text-xs uppercase"
       >
         Title
-        <ArrowUpDown className="h-4 w-4" />
+        <ArrowUpDown className="h-3.5 w-3.5" />
       </button>
     ),
     cell: ({ row }) => {
-      const title = row.getValue("title") as string;
-      return <div className="text-gray-800 font-medium">{title}</div>;
+      const title = row.original.title;
+      const title_ar = row.original.title_ar;
+      return (
+        <div className="flex flex-col gap-0.5">
+          <span className="text-gray-900 font-semibold text-sm">{title}</span>
+          {title_ar && (
+            <span className="text-gray-500 text-xs" dir="rtl">
+              {title_ar}
+            </span>
+          )}
+        </div>
+      );
     },
     enableSorting: true,
   },
@@ -47,48 +77,65 @@ export const projectsColumns: ColumnDef<ProjectData>[] = [
     header: ({ column }) => (
       <button
         onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-        className="flex items-center gap-1 cursor-pointer"
+        className="flex items-center gap-1 cursor-pointer font-semibold text-gray-700 text-xs uppercase"
       >
         Category
-        <ArrowUpDown className="h-4 w-4" />
+        <ArrowUpDown className="h-3.5 w-3.5" />
       </button>
     ),
     cell: ({ row }) => {
       const category = row.getValue("category_name") as string;
-      return <div className="text-gray-600">{category}</div>;
+      if (!category) return <span className="text-gray-400 text-xs">-</span>;
+      return (
+        <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium bg-purple-50 text-purple-700 border border-purple-200">
+          {category}
+        </span>
+      );
     },
     enableSorting: true,
   },
   {
-    accessorKey: "image",
-    header: "Image",
+    accessorKey: "description",
+    header: ({ column }) => (
+      <button
+        onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+        className="flex items-center gap-1 cursor-pointer font-semibold text-gray-700 text-xs uppercase"
+      >
+        Description
+        <ArrowUpDown className="h-3.5 w-3.5" />
+      </button>
+    ),
     cell: ({ row }) => {
-      const image = row.getValue("image") as string;
-      const title = row.getValue("title") as string;
+      const text = row.getValue("description") as string;
       return (
-        <div className="flex items-center gap-2">
-          <Image
-            src={image || "/placeholder-project.png"}
-            alt={title}
-            width={50}
-            height={50}
-            className="rounded-md object-cover"
-            unoptimized
-          />
-          <span>{title}</span>
+        <div className="text-gray-600 line-clamp-2 max-w-[260px] text-xs leading-relaxed">
+          {text}
         </div>
       );
     },
-    enableSorting: false,
+    enableSorting: true,
   },
   {
     accessorKey: "is_recent",
-    header: "Recent",
+    header: ({ column }) => (
+      <button
+        onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+        className="flex items-center gap-1 cursor-pointer font-semibold text-gray-700 text-xs uppercase"
+      >
+        Status
+        <ArrowUpDown className="h-3.5 w-3.5" />
+      </button>
+    ),
     cell: ({ row }) => {
       const isRecent = row.getValue("is_recent") as boolean;
-      return (
-        <span className={`px-2 py-1 rounded text-white ${isRecent ? "bg-green-600" : "bg-gray-400"}`}>
-          {isRecent ? "Yes" : "No"}
+      return isRecent ? (
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+          Recent
+        </span>
+      ) : (
+        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-600 border border-gray-200">
+          Standard
         </span>
       );
     },

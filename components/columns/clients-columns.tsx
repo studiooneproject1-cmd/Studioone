@@ -26,42 +26,40 @@ export const clientsColumns: ColumnDef<clientsData>[] = [
     enableHiding: false,
   },
   {
-    accessorKey: "name",
-    header: ({ column }) => (
-      <button
-        onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-        className="flex items-center gap-1 cursor-pointer"
-      >
-        Name
-        <ArrowUpDown className="h-4 w-4" />
-      </button>
-    ),
-    cell: ({ row }) => {
-      const name = row.getValue("name") as string;
-      return <div className="text-gray-800 font-medium">{name}</div>;
-    },
-    enableSorting: true,
-  },
-  {
     accessorKey: "image",
-    header: "image",
+    header: "Logo",
     cell: ({ row }) => {
       const image = row.getValue("image") as string;
       const name = row.getValue("name") as string;
       return (
-        <div className="flex items-center gap-2">
+        <div className="relative w-16 h-12 rounded-lg border border-gray-200 bg-white p-1 shadow-2xs shrink-0 flex items-center justify-center overflow-hidden">
           <Image
             src={image || "/placeholder-logo.png"}
-            alt={name}
-            width={50}
-            height={50}
-            className="rounded-full object-cover"
+            alt={name || "Client logo"}
+            fill
+            className="object-contain p-1"
             unoptimized
           />
-          <span>{name}</span>
         </div>
       );
     },
     enableSorting: false,
+  },
+  {
+    accessorKey: "name",
+    header: ({ column }) => (
+      <button
+        onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+        className="flex items-center gap-1 cursor-pointer font-semibold text-gray-700 text-xs uppercase"
+      >
+        Client Name
+        <ArrowUpDown className="h-3.5 w-3.5 text-gray-500" />
+      </button>
+    ),
+    cell: ({ row }) => {
+      const name = row.getValue("name") as string;
+      return <span className="text-gray-900 font-medium text-sm">{name}</span>;
+    },
+    enableSorting: true,
   },
 ];

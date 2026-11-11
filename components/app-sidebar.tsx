@@ -20,6 +20,7 @@ import {
   Users,
   Crown,
   FileText,
+  Layers,
 } from "lucide-react"; 
 
 import logoDash from "@/public/blackLogo.png";
@@ -29,6 +30,7 @@ const items = [
   { title: "Slider", url: "/admin/dashboard/slider", icon: ImageIcon },
   { title: "Services", url: "/admin/dashboard/services", icon: Ticket },
   { title: "Clients", url: "/admin/dashboard/clients", icon: Users },
+  { title: "Categories", url: "/admin/dashboard/categories", icon: Layers },
   { title: "Projects", url: "/admin/dashboard/projects", icon: Crown },
   { title: "Posts", url: "/admin/dashboard/posts", icon: FileText },
 ];

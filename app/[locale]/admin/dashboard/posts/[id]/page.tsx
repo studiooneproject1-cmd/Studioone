@@ -1,5 +1,5 @@
-
 import { getPostById } from "@/app/models/db/lib/actions/posts";
+import { getCategories } from "@/app/models/db/lib/actions/projects";
 import EditPostForm from "@/components/posts/editPostForm";
 
 interface PageProps {
@@ -8,7 +8,10 @@ interface PageProps {
 
 export default async function Page({ params }: PageProps) {
   const { id } = await params;
-  const post = await getPostById(id);
+  const [post, categories] = await Promise.all([
+    getPostById(id),
+    getCategories().catch(() => []),
+  ]);
 
-  return <EditPostForm post={post} />;
+  return <EditPostForm post={post} categories={categories} />;
 }

@@ -2,19 +2,19 @@
 
 import { type ProjectData } from "@/types";
 import ImageUploader from "@/components/imageUpload";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import React, { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
+import { ArrowLeft } from "lucide-react";
+
+interface Category {
+  id: string;
+  name: string;
+  name_ar: string;
+}
 
 interface Props {
   action: (formData: FormData) => Promise<any>;
-  categories: { id: string; name: string; name_ar: string }[];
+  categories: Category[];
 }
 
 export default function AddProjectForm({ action, categories }: Props) {
@@ -32,32 +32,34 @@ export default function AddProjectForm({ action, categories }: Props) {
   });
 
   const [isPending, startTransition] = useTransition();
-  const [toast, setToast] = useState<{ message: string; type: "success" | "error" } | null>(null);
+  const [toast, setToast] = useState<{
+    message: string;
+    type: "success" | "error";
+  } | null>(null);
 
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
   ) => {
     const { name, value } = e.target;
 
-
     if (name === "category_id") {
-      const selected = categories.find(cat => cat.id === value);
-      setForm(prev => ({
+      const selected = categories.find((cat) => cat.id === value);
+      setForm((prev) => ({
         ...prev,
         category_id: value,
         category_name: selected ? selected.name : "",
       }));
     } else {
-      setForm(prev => ({ ...prev, [name]: value }));
+      setForm((prev) => ({ ...prev, [name]: value }));
     }
   };
 
   const handleCheckboxChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setForm(prev => ({ ...prev, is_recent: e.target.checked }));
+    setForm((prev) => ({ ...prev, is_recent: e.target.checked }));
   };
 
   const handleUploadComplete = (url: string) =>
-    setForm(prev => ({ ...prev, image: url }));
+    setForm((prev) => ({ ...prev, image: url }));
 
   const handleUploadError = (error: Error) => {
     console.error(error);
@@ -65,9 +67,18 @@ export default function AddProjectForm({ action, categories }: Props) {
     setTimeout(() => setToast(null), 3000);
   };
 
-  const handleImageDelete = () => setForm(prev => ({ ...prev, image: "" }));
+  const handleImageDelete = () => setForm((prev) => ({ ...prev, image: "" }));
 
   const handleFormSubmit = () => {
+    if (!form.category_id) {
+      setToast({ message: "Please select a project category.", type: "error" });
+      return;
+    }
+    if (!form.image) {
+      setToast({ message: "Please upload a project image.", type: "error" });
+      return;
+    }
+
     startTransition(async () => {
       try {
         const formData = new FormData();
@@ -77,7 +88,7 @@ export default function AddProjectForm({ action, categories }: Props) {
         formData.append("description", form.description);
         formData.append("description_ar", form.description_ar);
         formData.append("image", form.image ?? "");
-        formData.append("category_name", form.category_name ?? ""); 
+        formData.append("category_name", form.category_name ?? "");
         formData.append("is_recent", form.is_recent ? "true" : "false");
 
         await action(formData);
@@ -86,134 +97,184 @@ export default function AddProjectForm({ action, categories }: Props) {
         setTimeout(() => {
           setToast(null);
           router.replace("/admin/dashboard/projects");
-        }, 1500);
+        }, 1200);
       } catch (error) {
         console.error(error);
         setToast({ message: "Failed to add project.", type: "error" });
         setTimeout(() => setToast(null), 3000);
-        console.log(form, categories);
       }
     });
   };
 
   return (
-    <main className="ml-3 xl:ml-7 mb-7">
-      <div className="flex flex-col justify-start items-start border-b border-gray-500 w-[95vw] mb-7">
-        <h1 className="text-lg md:text-2xl font-bold">Add New Project</h1>
+    <div className="w-full max-w-4xl space-y-6">
+      {/* Back button & Page title */}
+      <div>
+        <button
+          type="button"
+          onClick={() => router.replace("/admin/dashboard/projects")}
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-gray-500 hover:text-gray-900 transition mb-3 cursor-pointer"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          Back to Projects
+        </button>
+        <h1 className="text-2xl font-bold tracking-tight text-gray-900">
+          Add New Project
+        </h1>
+        <p className="text-sm text-gray-500 mt-1">
+          Create a new project with English and Arabic details, category, and cover image.
+        </p>
       </div>
 
       <form
-        onSubmit={e => {
+        onSubmit={(e) => {
           e.preventDefault();
           handleFormSubmit();
         }}
-        className="h-full w-full lg:w-[70vw] flex flex-col gap-5"
+        className="space-y-6"
       >
-        <Card className="w-full h-full">
-          <CardHeader>
-            <CardTitle>Project Details</CardTitle>
-            <CardDescription>
-              Fill out the required fields below to create a new project.
-            </CardDescription>
-          </CardHeader>
+        <div className="rounded-xl border border-gray-200 bg-white p-6 md:p-8 shadow-xs space-y-6">
+          {/* Section: Project Titles */}
+          <div>
+            <h2 className="text-sm font-semibold text-gray-900 uppercase tracking-wider mb-4 pb-2 border-b border-gray-100">
+              Project Titles
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div className="space-y-1.5">
+                <label className="text-sm font-medium text-gray-700">
+                  <span className="text-red-500">*</span> Title (English)
+                </label>
+                <input
+                  type="text"
+                  name="title"
+                  placeholder="e.g. Modern Villa Interior"
+                  value={form.title}
+                  onChange={handleInputChange}
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 bg-white text-gray-900 text-sm focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 outline-hidden transition shadow-2xs"
+                  required
+                />
+              </div>
 
-          <CardContent className="flex flex-col items-start gap-5 mb-7">
-            {/* Title EN */}
-            <div className="flex flex-col">
-              <label className="text-base text-black mb-1">
-                <span className="text-red-500 text-sm">*</span> Title (EN)
-              </label>
-              <input
-                type="text"
-                name="title"
-                value={form.title}
-                onChange={handleInputChange}
-                className="border px-2 py-1 rounded border-black bg-white w-[80vw] md:w-[75vw] lg:w-[65vw] xl:w-[40vw] h-[5vh] text-black"
-                required
-              />
+              <div className="space-y-1.5">
+                <label className="text-sm font-medium text-gray-700">
+                  <span className="text-red-500">*</span> Title (Arabic)
+                </label>
+                <input
+                  type="text"
+                  dir="rtl"
+                  name="title_ar"
+                  placeholder="مثال: تصميم داخلي لفيلا عصرية"
+                  value={form.title_ar}
+                  onChange={handleInputChange}
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 bg-white text-gray-900 text-sm focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 outline-hidden transition shadow-2xs"
+                  required
+                />
+              </div>
             </div>
+          </div>
 
-            {/* Title AR */}
-            <div className="flex flex-col">
-              <label className="text-base text-black mb-1">
-                <span className="text-red-500 text-sm">*</span> Title (AR)
-              </label>
-              <input
-                type="text"
-                name="title_ar"
-                value={form.title_ar}
-                onChange={handleInputChange}
-                className="border px-2 py-1 rounded border-black bg-white w-[80vw] md:w-[75vw] lg:w-[65vw] xl:w-[40vw] h-[5vh] text-black"
-                required
-              />
+          {/* Section: Project Descriptions */}
+          <div>
+            <h2 className="text-sm font-semibold text-gray-900 uppercase tracking-wider mb-4 pb-2 border-b border-gray-100">
+              Project Descriptions
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div className="space-y-1.5">
+                <label className="text-sm font-medium text-gray-700">
+                  <span className="text-red-500">*</span> Description (English)
+                </label>
+                <textarea
+                  name="description"
+                  rows={4}
+                  placeholder="Brief description about this project..."
+                  value={form.description}
+                  onChange={handleInputChange}
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 bg-white text-gray-900 text-sm focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 outline-hidden transition resize-y shadow-2xs"
+                  required
+                />
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="text-sm font-medium text-gray-700">
+                  <span className="text-red-500">*</span> Description (Arabic)
+                </label>
+                <textarea
+                  dir="rtl"
+                  name="description_ar"
+                  rows={4}
+                  placeholder="وصف موجز عن هذا المشروع..."
+                  value={form.description_ar}
+                  onChange={handleInputChange}
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 bg-white text-gray-900 text-sm focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 outline-hidden transition resize-y shadow-2xs"
+                  required
+                />
+              </div>
             </div>
+          </div>
 
-            {/* Description EN */}
-            <div className="flex flex-col">
-              <label className="text-base text-black mb-1">
-                <span className="text-red-500 text-sm">*</span> Description (EN)
-              </label>
-              <textarea
-                name="description"
-                value={form.description}
-                onChange={handleInputChange}
-                className="border px-2 py-1 rounded border-black bg-white w-[80vw] md:w-[75vw] lg:w-[65vw] xl:w-[40vw] h-[15vh] text-black"
-                required
-              />
+          {/* Section: Category & Visibility */}
+          <div>
+            <h2 className="text-sm font-semibold text-gray-900 uppercase tracking-wider mb-4 pb-2 border-b border-gray-100">
+              Category &amp; Visibility
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div className="space-y-1.5">
+                <label className="text-sm font-medium text-gray-700">
+                  <span className="text-red-500">*</span> Category
+                </label>
+                <select
+                  name="category_id"
+                  value={form.category_id}
+                  onChange={handleInputChange}
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 bg-white text-gray-900 text-sm focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 outline-hidden transition shadow-2xs"
+                  required
+                >
+                  <option value="">Select Category</option>
+                  {categories.map((cat) => (
+                    <option key={cat.id} value={cat.id}>
+                      {cat.name} / {cat.name_ar}
+                    </option>
+                  ))}
+                </select>
+                <p className="text-xs text-gray-500 mt-1">
+                  Assign this project to a category for filtering on the projects page.
+                </p>
+              </div>
+
+              <div className="space-y-1.5">
+                <label className="text-sm font-medium text-gray-700">
+                  Highlighting
+                </label>
+                <label className="flex items-start gap-3 p-3.5 rounded-lg border border-gray-200 bg-gray-50/60 hover:bg-gray-50 cursor-pointer transition">
+                  <input
+                    type="checkbox"
+                    name="is_recent"
+                    checked={form.is_recent}
+                    onChange={handleCheckboxChange}
+                    className="w-4 h-4 mt-0.5 rounded border-gray-300 text-blue-600 focus:ring-blue-500 cursor-pointer"
+                  />
+                  <div className="flex flex-col">
+                    <span className="text-sm font-medium text-gray-900">
+                      Mark as Recent Project
+                    </span>
+                    <span className="text-xs text-gray-500">
+                      Feature this project in the &quot;Recent Projects&quot; or highlighted sections.
+                    </span>
+                  </div>
+                </label>
+              </div>
             </div>
+          </div>
 
-            {/* Description AR */}
-            <div className="flex flex-col">
-              <label className="text-base text-black mb-1">
-                <span className="text-red-500 text-sm">*</span> Description (AR)
+          {/* Section: Project Cover Image */}
+          <div>
+            <h2 className="text-sm font-semibold text-gray-900 uppercase tracking-wider mb-4 pb-2 border-b border-gray-100">
+              Project Cover Image
+            </h2>
+            <div className="max-w-md">
+              <label className="text-sm font-medium text-gray-700 block mb-2">
+                <span className="text-red-500">*</span> Upload High-Resolution Image
               </label>
-              <textarea
-                name="description_ar"
-                value={form.description_ar}
-                onChange={handleInputChange}
-                className="border px-2 py-1 rounded border-black bg-white w-[80vw] md:w-[75vw] lg:w-[65vw] xl:w-[40vw] h-[15vh] text-black"
-                required
-              />
-            </div>
-
-            {/* Category */}
-            <div className="flex flex-col">
-              <label className="text-base text-black mb-1">
-                <span className="text-red-500 text-sm">*</span> Category
-              </label>
-              <select
-                name="category_id"
-                value={form.category_id}
-                onChange={handleInputChange}
-                className="border px-2 py-1 rounded border-black bg-white w-[80vw] md:w-[75vw] lg:w-[65vw] xl:w-[40vw] h-[5vh] text-black"
-                required
-              >
-                <option value="">Select Category</option>
-                {categories.map(cat => (
-                  <option key={cat.id} value={cat.id}>
-                    {cat.name} / {cat.name_ar}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            {/* Is Recent */}
-            <div className="flex items-center gap-2 mb-4">
-              <input
-                type="checkbox"
-                name="is_recent"
-                checked={form.is_recent}
-                onChange={handleCheckboxChange}
-                className="w-5 h-5 border-black rounded"
-              />
-              <label className="text-base text-black">
-                <span className="text-red-500 text-sm">*</span> Recent Project
-              </label>
-            </div>
-
-            {/* Image */}
-            <div className="flex flex-col w-full max-w-sm">
-              <label className="text-base text-black mb-1">Project Image</label>
               <ImageUploader
                 endpoint="projects"
                 initialImageUrl={form.image}
@@ -222,31 +283,29 @@ export default function AddProjectForm({ action, categories }: Props) {
                 onDelete={handleImageDelete}
               />
             </div>
+          </div>
 
-            {/* Buttons */}
-            <div className="w-full flex justify-center mt-5">
-              <div className="flex flex-row gap-3">
-                <button
-                  type="button"
-                  className="px-4 py-2 bg-gray-200 rounded hover:bg-gray-300 cursor-pointer"
-                  onClick={() => router.replace("/admin/dashboard/projects")}
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="bg-blue-600 text-white px-4 py-2 rounded-md cursor-pointer hover:bg-blue-500"
-                  disabled={isPending}
-                >
-                  {isPending ? "Adding..." : "Add Project"}
-                </button>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+          {/* Form Actions */}
+          <div className="flex items-center justify-end gap-3 pt-6 border-t border-gray-100">
+            <button
+              type="button"
+              className="px-4 py-2.5 rounded-lg border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 text-sm font-medium transition cursor-pointer shadow-2xs"
+              onClick={() => router.replace("/admin/dashboard/projects")}
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              className="px-6 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium transition cursor-pointer shadow-xs disabled:opacity-60"
+              disabled={isPending}
+            >
+              {isPending ? "Adding Project..." : "Add Project"}
+            </button>
+          </div>
+        </div>
       </form>
 
-      {/* Toast */}
+      {/* TOAST NOTIFICATION */}
       {toast && (
         <div
           className={`fixed bottom-5 right-5 z-50 px-5 py-3 rounded-lg shadow-lg text-white font-medium transition-all duration-300 ${
@@ -256,6 +315,6 @@ export default function AddProjectForm({ action, categories }: Props) {
           {toast.message}
         </div>
       )}
-    </main>
+    </div>
   );
 }

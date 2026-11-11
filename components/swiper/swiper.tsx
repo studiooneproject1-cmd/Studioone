@@ -18,59 +18,79 @@ export default function SwiperWithSidebar({
   Sliderdata: slidersData[];
 }) {
   return (
-    <div className="     w-full px-7 md:px-0 flex flex-col md:flex-row items-center md:items-center  justify-center min-h-screen md:min-h-0 mf">
-      <div className="hidden md:flex w-full md:w-1/8 h-[350px] md:h-[450px] lg:h-[550px] flex-col items-center justify-center text-white font-bold text-xl">
-        <div className="w-px bg-[#e1b261] h-20 rounded-full mb-6" />
-        <Link href="https://web.facebook.com/Studioone.jo">
+    <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between min-h-[85vh] md:min-h-[550px] lg:min-h-[620px] py-8 md:py-12 gap-6 md:gap-8">
+      {/* Social Sidebar */}
+      <div className="hidden md:flex w-12 lg:w-16 flex-col items-center justify-center text-white shrink-0">
+        <div className="w-px bg-[#e1b261] h-16 rounded-full mb-6 opacity-80" />
+        <Link
+          href="https://web.facebook.com/Studioone.jo"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Facebook"
+        >
           <FontAwesomeIcon
             icon={faFacebookF}
-            className="mb-4 text-md cursor-pointer hover:text-[#e1b261] duration-300 transition-all no-flip"
+            className="mb-4 text-base cursor-pointer hover:text-[#e1b261] duration-300 transition-all no-flip opacity-80 hover:opacity-100"
           />
         </Link>
-        <Link href="https://www.instagram.com/studio.1.design">
+        <Link
+          href="https://www.instagram.com/studio.1.design"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram"
+        >
           <FontAwesomeIcon
             icon={faInstagram}
-            className="mb-4 text-md cursor-pointer hover:text-[#e1b261] duration-300 transition-all no-flip"
+            className="mb-4 text-base cursor-pointer hover:text-[#e1b261] duration-300 transition-all no-flip opacity-80 hover:opacity-100"
           />
         </Link>
       </div>
 
-      <div className="w-full md:w-[85vw] h-screen md:h-[450px] lg:h-[550px] relative">
+      {/* Main Swiper */}
+      <div className="flex-1 w-full min-w-0 relative">
         <Swiper
           pagination={{ clickable: true }}
           autoplay={{
-            delay: 2500,
+            delay: 4000,
             disableOnInteraction: false,
           }}
           loop={true}
           modules={[Pagination, Autoplay]}
-          className="w-full h-full"
+          className="w-full h-full pb-10 md:pb-12"
         >
           {Sliderdata.map((slide, index) => (
             <SwiperSlide key={index}>
-              <div className="flex flex-col md:flex-row-reverse w-full h-full items-center justify-center gap-12 md:justify-start md:gap-0">
-                <div className="none md:h-full md:w-13"></div>
-
-                <div className="w-full md:w-5/8 h-64 md:h-full order-2 md:order-1 relative">
-                  <Image
-                    src={slide.image}
-                    alt={slide.title}
-                    title={slide.title}
-                    fill
-                    style={{ objectFit: "cover", borderRadius: "0.5rem" }}
-                  />
-                </div>
-
-                <div className="w-full md:w-3/8 h-auto md:h-full flex flex-col justify-center items-center md:items-start pr-3 text-white order-1 md:order-2 mt-4 md:mt-0">
-                  <h2 className=" our-services-header  md:text-start!  text-3xl sm:text-4xl md:text-5xl lg:text-[64px] font-bold text-center  wrap-break-words whitespace-normal max-w-full">
+              <div className="flex flex-col md:flex-row items-center justify-between w-full h-full gap-6 md:gap-8 lg:gap-12 pb-6 md:pb-0">
+                {/* Text Section */}
+                <div className="w-full md:w-5/12 flex flex-col justify-center items-center md:items-start text-center md:text-start text-white order-2 md:order-1 px-2 sm:px-4 md:px-0">
+                  <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[40px] xl:text-[46px] font-bold text-center md:text-start leading-snug md:leading-[1.25] text-white break-words">
                     {slide.title}
                   </h2>
-                  <p className="our-services-header    md:text-start!   text-base sm:text-lg md:text-lg opacity-80 text-center wrap-break-words whitespace-normal max-w-full">
+                  <p className="text-sm sm:text-base md:text-base lg:text-lg text-gray-300 font-normal opacity-90 text-center md:text-start leading-relaxed max-w-xl my-3 md:my-4 line-clamp-3 md:line-clamp-4">
                     {slide.description}
                   </p>
-                  <Link href={slide.button_link}>
-                    <ArrowButton>{slide.button_name}</ArrowButton>
-                  </Link>
+                  {slide.button_name && (
+                    <div className="mt-2 md:mt-3">
+                      <Link href={slide.button_link || "#"}>
+                        <ArrowButton>{slide.button_name}</ArrowButton>
+                      </Link>
+                    </div>
+                  )}
+                </div>
+
+                {/* Image Section */}
+                <div className="w-full md:w-7/12 order-1 md:order-2">
+                  <div className="relative w-full h-[260px] sm:h-[340px] md:h-[400px] lg:h-[460px] xl:h-[500px]">
+                    <Image
+                      src={slide.image}
+                      alt={slide.title}
+                      title={slide.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 60vw"
+                      priority={index === 0}
+                      className="object-contain rounded-xl"
+                    />
+                  </div>
                 </div>
               </div>
             </SwiperSlide>
@@ -79,16 +99,26 @@ export default function SwiperWithSidebar({
 
         <style jsx global>{`
           .swiper-pagination {
-            --swiper-pagination-left: 1rem !important;
-            --swiper-pagination-right: auto !important;
-
-            padding-left: 0 !important;
+            bottom: 0px !important;
+            display: flex !important;
+            justify-content: center !important;
           }
-          .swiper-horizontal > .swiper-pagination-bullets {
-            justify-content: flex-start !important;
+          @media (min-width: 768px) {
+            .swiper-pagination {
+              justify-content: flex-start !important;
+            }
           }
           .swiper-pagination-bullet {
             background-color: #e1b261 !important;
+            opacity: 0.4 !important;
+            transition: all 0.3s ease !important;
+            width: 10px !important;
+            height: 10px !important;
+          }
+          .swiper-pagination-bullet-active {
+            opacity: 1 !important;
+            width: 26px !important;
+            border-radius: 9999px !important;
           }
         `}</style>
       </div>

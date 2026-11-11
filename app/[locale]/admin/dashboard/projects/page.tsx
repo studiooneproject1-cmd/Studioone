@@ -4,76 +4,78 @@ import { deleteProject } from "@/app/models/db/lib/actions/projects";
 import { getAllProjects } from "@/app/models/db/lib/services/projects";
 import NavigationButton from "@/components/NavigationButton";
 import { Card, CardContent } from "@/components/ui/card";
-import { FolderOpen } from "lucide-react";
-import type {ProjectData} from "@/types/index"
+import { Crown } from "lucide-react";
+import type { ProjectData } from "@/types/index";
 
 export default async function ProjectsTable() {
+  const allProjectsRaw = (await getAllProjects()) || [];
 
-const allProjectsRaw = (await getAllProjects()) || [];
+  const projectsOnly = allProjectsRaw.filter((p) => p.project_id !== null);
 
-
-const projectsOnly = allProjectsRaw.filter(p => p.project_id !== null);
-
-const allProjects: ProjectData[] = projectsOnly.map(p => ({
-  id: p.project_id?.toString(),
-  title: p.project_title ?? "",
-  title_ar: p.project_title_ar ?? "",
-  description: p.project_description ?? "",
-  description_ar: p.project_description_ar ?? "",
-  image: p.project_image ?? "",
-  category_id: p.category_id?.toString(),
-  category_name: p.category_name ?? "",
-  is_recent: p.project_is_recent ?? false,
-}));
-
+  const allProjects: ProjectData[] = projectsOnly.map((p) => ({
+    id: p.project_id?.toString(),
+    title: p.project_title ?? "",
+    title_ar: p.project_title_ar ?? "",
+    description: p.project_description ?? "",
+    description_ar: p.project_description_ar ?? "",
+    image: p.project_image ?? "",
+    category_id: p.category_id?.toString(),
+    category_name: p.category_name ?? "",
+    is_recent: p.project_is_recent ?? false,
+  }));
 
   return (
-    <main className="flex flex-col justify-center items-center ml-7 w-[75vw] text-black">
-      
-      {/* Header */}
-      <div className="flex flex-col justify-start items-start mb-6 border-b border-gray-300 w-full">
-        <h1 className="text-lg md:text-2xl font-bold">Projects</h1>
-        <h2 className="text-sm md:text-lg text-gray-600">
-          A list of all projects.
-        </h2>
+    <div className="w-full space-y-6">
+      {/* Header with Title and Primary Action */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 border-b border-gray-200">
+        <div>
+          <div className="flex items-center gap-3">
+            <h1 className="text-2xl font-bold tracking-tight text-gray-900">
+              Projects
+            </h1>
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+              {allProjects.length} {allProjects.length === 1 ? "project" : "projects"}
+            </span>
+          </div>
+          <p className="text-sm text-gray-500 mt-1">
+            Manage your company portfolio projects displayed on the website.
+          </p>
+        </div>
+
+        <NavigationButton
+          routeName="newProject"
+          value="+ Add New Project"
+          className="self-start sm:self-auto shadow-xs"
+        />
       </div>
 
-    
+      {/* Content Area */}
       {allProjects.length === 0 ? (
-        <Card className="w-full h-64 flex flex-col items-center justify-center border-2 border-dashed border-gray-300 bg-gray-50">
-          <CardContent className="flex flex-col items-center text-center">
-            <FolderOpen className="w-10 h-10 text-gray-400 mb-3" />
-            <h3 className="text-gray-600 text-lg font-medium">
+        <Card className="w-full h-80 flex flex-col items-center justify-center border-2 border-dashed border-gray-200 bg-white rounded-xl shadow-2xs">
+          <CardContent className="flex flex-col items-center text-center p-8">
+            <div className="w-14 h-14 rounded-full bg-blue-50 flex items-center justify-center mb-4">
+              <Crown className="w-7 h-7 text-blue-600" />
+            </div>
+            <h3 className="text-gray-900 text-lg font-semibold">
               No Projects Found
             </h3>
-            <p className="text-gray-500 text-sm mb-4">
-              You haven’t added any projects yet.
+            <p className="text-gray-500 text-sm max-w-sm mt-1 mb-6">
+              You haven&apos;t added any projects yet. Create your first project to showcase your work.
             </p>
             <NavigationButton
               routeName="newProject"
-              value="Add New Project"
+              value="Add First Project"
             />
           </CardContent>
         </Card>
       ) : (
-        <>
-  
-          <DataTable
-            columns={projectsColumns}
-            data={allProjects}
-            routeName="projects"
-            deleteAction={deleteProject}
-          />
-
-         
-          <div className="mt-5">
-            <NavigationButton
-              routeName="newProject"
-              value="Add New Project"
-            />
-          </div>
-        </>
+        <DataTable
+          columns={projectsColumns}
+          data={allProjects}
+          routeName="projects"
+          deleteAction={deleteProject}
+        />
       )}
-    </main>
+    </div>
   );
 }

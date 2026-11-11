@@ -10,7 +10,7 @@ interface PageProps {
 export default async function Page({ params }: PageProps) {
   const { id } = await params;
   const project = await getProjectById(id);
-    const catogories = await getCategories();
+  const categories = await getCategories();
 
-  return <EditProjectForm project={project} categories={catogories} />;
+  return <EditProjectForm project={project} categories={categories} />;
 }

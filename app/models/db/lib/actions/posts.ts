@@ -23,6 +23,73 @@ interface SessionWithToken {
 }
 
 
+export async function addPost(formData: FormData): Promise<postData> {
+  const session = (await getServerSession(authOptions)) as SessionWithToken;
+  if (!session?.user?.token) throw new Error("Unauthorized");
+
+  const token = session.user.token;
+
+  let payload: UserPayload;
+  try {
+    payload = jwt.verify(token, process.env.NEXTAUTH_SECRET!) as UserPayload;
+    if (payload.role !== "admin")
+      throw new Error("Forbidden: You do not have permission to add a post");
+  } catch (err) {
+    console.error("JWT verify error:", err);
+    throw new Error("Invalid token");
+  }
+
+  const small_header = formData.get("small_header")?.toString().trim() || "";
+  const small_header_ar =
+    formData.get("small_header_ar")?.toString().trim() || "";
+  const name = formData.get("name")?.toString().trim() || "";
+  const name_ar = formData.get("name_ar")?.toString().trim() || "";
+  const description = formData.get("description")?.toString().trim() || "";
+  const description_ar =
+    formData.get("description_ar")?.toString().trim() || "";
+  const button_name = formData.get("button_name")?.toString().trim() || "";
+  const button_name_ar =
+    formData.get("button_name_ar")?.toString().trim() || "";
+  const button_link = formData.get("button_link")?.toString().trim() || "";
+  const image = formData.get("image")?.toString().trim() || "";
+
+  if (
+    !small_header ||
+    !small_header_ar ||
+    !name ||
+    !name_ar ||
+    !description ||
+    !description_ar ||
+    !button_name ||
+    !button_name_ar ||
+    !button_link ||
+    !image
+  ) {
+    throw new Error("All required fields must be provided");
+  }
+
+  const result = await pool.query<postData>(
+    `INSERT INTO posts 
+     (small_header, small_header_ar, name, name_ar, description, description_ar, button_name, button_name_ar, button_link, image)
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)
+     RETURNING *`,
+    [
+      small_header,
+      small_header_ar,
+      name,
+      name_ar,
+      description,
+      description_ar,
+      button_name,
+      button_name_ar,
+      button_link,
+      image,
+    ]
+  );
+
+  return result.rows[0];
+}
+
 export async function getPostById(id: string): Promise<postData> {
   const session = (await getServerSession(authOptions)) as SessionWithToken;
   if (!session?.user?.token) throw new Error("Unauthorized");

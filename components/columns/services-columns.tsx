@@ -25,72 +25,6 @@ export const servicesColumns: ColumnDef<servicesData>[] = [
     enableSorting: false,
     enableHiding: false,
   },
-
-
-  {
-    accessorKey: "name",
-    header: ({ column }) => (
-      <button
-        onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-        className="flex items-center gap-1 cursor-pointer"
-      >
-        Name
-        <ArrowUpDown className="h-4 w-4" />
-      </button>
-    ),
-    cell: ({ row }) => {
-      const name = row.getValue("name") as string;
-      return <div className="text-gray-800 font-medium">{name}</div>;
-    },
-    enableSorting: true,
-  },
-
-
-  {
-    accessorKey: "short_description",
-    header: ({ column }) => (
-      <button
-        onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-        className="flex items-center gap-1 cursor-pointer"
-      >
-        Short Description
-        <ArrowUpDown className="h-4 w-4" />
-      </button>
-    ),
-    cell: ({ row }) => {
-      const text = row.getValue("short_description") as string;
-      return (
-        <div className="text-gray-700 line-clamp-2 max-w-[250px]">
-          {text}
-        </div>
-      );
-    },
-    enableSorting: true,
-  },
-
-
-  {
-    accessorKey: "description",
-    header: ({ column }) => (
-      <button
-        onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-        className="flex items-center gap-1 cursor-pointer"
-      >
-        Description
-        <ArrowUpDown className="h-4 w-4" />
-      </button>
-    ),
-    cell: ({ row }) => {
-      const text = row.getValue("description") as string;
-      return (
-        <div className="text-gray-700 line-clamp-3 max-w-[300px]">
-          {text}
-        </div>
-      );
-    },
-    enableSorting: true,
-  },
-
   {
     accessorKey: "image",
     header: "Image",
@@ -98,19 +32,88 @@ export const servicesColumns: ColumnDef<servicesData>[] = [
       const image = row.getValue("image") as string;
       const name = row.getValue("name") as string;
       return (
-        <div className="flex items-center gap-2">
+        <div className="relative w-16 h-12 rounded-lg overflow-hidden border border-gray-200 bg-gray-50 shadow-2xs shrink-0">
           <Image
             src={image || "/placeholder-logo.png"}
-            alt={name}
-            width={50}
-            height={50}
-            className="rounded-full object-cover"
+            alt={name || "service"}
+            fill
+            className="object-cover"
             unoptimized
           />
-          <span>{name}</span>
         </div>
       );
     },
     enableSorting: false,
+  },
+  {
+    accessorKey: "name",
+    header: ({ column }) => (
+      <button
+        onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+        className="flex items-center gap-1 cursor-pointer font-semibold text-gray-700 text-xs uppercase"
+      >
+        Service Name
+        <ArrowUpDown className="h-3.5 w-3.5" />
+      </button>
+    ),
+    cell: ({ row }) => {
+      const name = row.original.name;
+      const name_ar = row.original.name_ar;
+      return (
+        <div className="flex flex-col gap-0.5">
+          <span className="text-gray-900 font-semibold text-sm">{name}</span>
+          {name_ar && <span className="text-gray-500 text-xs" dir="rtl">{name_ar}</span>}
+        </div>
+      );
+    },
+    enableSorting: true,
+  },
+  {
+    accessorKey: "short_description",
+    header: ({ column }) => (
+      <button
+        onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+        className="flex items-center gap-1 cursor-pointer font-semibold text-gray-700 text-xs uppercase"
+      >
+        Short Description
+        <ArrowUpDown className="h-3.5 w-3.5" />
+      </button>
+    ),
+    cell: ({ row }) => {
+      const text = row.getValue("short_description") as string;
+      const text_ar = row.original.short_description_ar;
+      return (
+        <div className="flex flex-col gap-0.5 max-w-[260px]">
+          <span className="text-gray-700 text-xs line-clamp-2 leading-relaxed">{text}</span>
+          {text_ar && (
+            <span className="text-gray-400 text-2xs line-clamp-1" dir="rtl">
+              {text_ar}
+            </span>
+          )}
+        </div>
+      );
+    },
+    enableSorting: true,
+  },
+  {
+    accessorKey: "description",
+    header: ({ column }) => (
+      <button
+        onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+        className="flex items-center gap-1 cursor-pointer font-semibold text-gray-700 text-xs uppercase"
+      >
+        Full Description
+        <ArrowUpDown className="h-3.5 w-3.5" />
+      </button>
+    ),
+    cell: ({ row }) => {
+      const text = row.getValue("description") as string;
+      return (
+        <div className="text-gray-600 line-clamp-2 max-w-[280px] text-xs leading-relaxed">
+          {text}
+        </div>
+      );
+    },
+    enableSorting: true,
   },
 ];

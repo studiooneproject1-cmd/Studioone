@@ -37,7 +37,7 @@ export default async function Page({ params }: PageProps) {
 
   return (
     <div className="w-full">
-      <Section image={Image1.src} className="h-screen">
+      <Section image={Image1.src} className="min-h-screen py-16 md:py-0 flex items-center justify-center">
         <SwiperComponent Sliderdata={Sliderdata} />
       </Section>
 

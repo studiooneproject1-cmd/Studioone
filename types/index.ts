@@ -1,3 +1,10 @@
+export type CategoryData = {
+  id?: string;
+  name: string;
+  name_ar: string;
+  created_at?: Date;
+};
+
 export type newCategory = {
   id?: string;
   slug?: string;

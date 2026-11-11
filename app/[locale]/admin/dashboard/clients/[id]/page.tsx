@@ -1,9 +1,8 @@
-
 import { getClientById } from "@/app/models/db/lib/actions/clients";
 import EditClientForm from "@/components/clients/editClientForm";
 
 interface PageProps {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }
 
 export default async function Page({ params }: PageProps) {

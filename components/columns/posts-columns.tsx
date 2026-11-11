@@ -33,16 +33,14 @@ export const postsColumns: ColumnDef<postData>[] = [
       const image = row.getValue("image") as string;
       const name = row.getValue("name") as string;
       return (
-        <div className="flex items-center gap-2">
+        <div className="relative w-20 h-12 rounded-lg overflow-hidden border border-gray-200 bg-gray-50 shadow-2xs shrink-0">
           <Image
             src={image || "/placeholder-logo.png"}
-            alt={name}
-            width={50}
-            height={50}
-            className="rounded object-cover"
+            alt={name || "post"}
+            fill
+            className="object-cover"
             unoptimized
           />
-          <span>{name}</span>
         </div>
       );
     },
@@ -54,15 +52,31 @@ export const postsColumns: ColumnDef<postData>[] = [
     header: ({ column }) => (
       <button
         onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-        className="flex items-center gap-1 cursor-pointer"
+        className="flex items-center gap-1.5 cursor-pointer font-semibold text-gray-700 text-xs uppercase"
       >
-        Name
-        <ArrowUpDown className="h-4 w-4" />
+        Post / Section
+        <ArrowUpDown className="h-3.5 w-3.5 text-gray-500" />
       </button>
     ),
     cell: ({ row }) => {
-      const text = row.getValue("name") as string;
-      return <div className="text-gray-800 font-medium">{text}</div>;
+      const name = row.original.name;
+      const name_ar = row.original.name_ar;
+      const smallHeader = row.original.small_header;
+      return (
+        <div className="flex flex-col gap-0.5">
+          {smallHeader && (
+            <span className="text-[11px] font-semibold text-blue-600 uppercase tracking-wider">
+              {smallHeader}
+            </span>
+          )}
+          <span className="text-gray-900 font-semibold text-sm">{name}</span>
+          {name_ar && (
+            <span className="text-gray-500 text-xs" dir="rtl">
+              {name_ar}
+            </span>
+          )}
+        </div>
+      );
     },
     enableSorting: true,
   },
@@ -72,16 +86,74 @@ export const postsColumns: ColumnDef<postData>[] = [
     header: ({ column }) => (
       <button
         onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-        className="flex items-center gap-1 cursor-pointer"
+        className="flex items-center gap-1.5 cursor-pointer font-semibold text-gray-700 text-xs uppercase"
       >
         Description
-        <ArrowUpDown className="h-4 w-4" />
+        <ArrowUpDown className="h-3.5 w-3.5 text-gray-500" />
       </button>
     ),
     cell: ({ row }) => {
       const text = row.getValue("description") as string;
       return (
-        <div className="text-gray-700 line-clamp-3 max-w-[300px]">{text}</div>
+        <div className="text-gray-600 line-clamp-2 max-w-[260px] text-xs leading-relaxed">
+          {text}
+        </div>
+      );
+    },
+    enableSorting: true,
+  },
+
+  {
+    accessorKey: "button_name",
+    header: "Button",
+    cell: ({ row }) => {
+      const name = row.original.button_name;
+      const name_ar = row.original.button_name_ar;
+      if (!name && !name_ar) {
+        return <span className="text-gray-400 text-xs">-</span>;
+      }
+      return (
+        <div className="flex flex-col">
+          <span className="text-xs font-medium text-gray-800">{name}</span>
+          {name_ar && (
+            <span className="text-[11px] text-gray-400" dir="rtl">
+              {name_ar}
+            </span>
+          )}
+        </div>
+      );
+    },
+    enableSorting: false,
+  },
+
+  {
+    accessorKey: "button_link",
+    header: ({ column }) => (
+      <button
+        onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+        className="flex items-center gap-1.5 cursor-pointer font-semibold text-gray-700 text-xs uppercase"
+      >
+        Link
+        <ArrowUpDown className="h-3.5 w-3.5 text-gray-500" />
+      </button>
+    ),
+    cell: ({ row }) => {
+      const text = (row.getValue("button_link") as string) || "";
+      if (!text) {
+        return <span className="text-gray-400 text-xs">-</span>;
+      }
+      const isCategory = text.includes("category=");
+      return (
+        <span
+          className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-mono max-w-[200px] truncate ${
+            isCategory
+              ? "bg-purple-50 text-purple-700 border border-purple-200"
+              : "bg-blue-50 text-blue-700 border border-blue-200"
+          }`}
+          title={text}
+        >
+          {text}
+        </span>
       );
     },
     enableSorting: true,

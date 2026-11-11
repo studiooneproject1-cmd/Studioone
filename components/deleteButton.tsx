@@ -36,41 +36,39 @@ export default function DeleteButton({
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <div className="relative flex justify-center items-center ">
-          <TooltipProvider>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Trash2 className="w-5 h-5 text-[#8B0000] cursor-pointer hover:text-[#800000]" />
-              </TooltipTrigger>
-              <TooltipContent side="top" align="center">
-                <p>Delete</p>
-              </TooltipContent>
-            </Tooltip>
-          </TooltipProvider>
-        </div>
+        <button
+          type="button"
+          className="h-8 w-8 inline-flex items-center justify-center rounded-md border border-gray-200 bg-white text-red-600 hover:text-red-700 hover:bg-red-50 hover:border-red-200 transition cursor-pointer shadow-2xs"
+          title="Delete"
+        >
+          <Trash2 className="w-4 h-4 text-red-600" />
+        </button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-[400px ] bg-white">
+      <DialogContent className="sm:max-w-[420px] bg-white text-gray-900">
         <DialogHeader>
-          <DialogTitle>Confirm Delete</DialogTitle>
-          <DialogDescription>
-            Are you sure you want to delete this field?
+          <DialogTitle className="text-gray-900 text-lg font-bold">Confirm Deletion</DialogTitle>
+          <DialogDescription className="text-gray-600 text-sm mt-1">
+            Are you sure you want to delete this item? This action cannot be undone.
           </DialogDescription>
         </DialogHeader>
-        <div className="mt-4 flex justify-end gap-2">
+        <div className="mt-5 flex justify-end gap-2.5">
           <DialogTrigger asChild>
-            <button className="px-4 py-2 bg-gray-200 rounded hover:bg-gray-300" onClick={() => setOpen(false)}>
+            <button
+              type="button"
+              className="px-4 py-2 border border-gray-300 bg-white text-gray-700 rounded-lg hover:bg-gray-50 text-sm font-medium transition cursor-pointer"
+              onClick={() => setOpen(false)}
+            >
               Cancel
             </button>
           </DialogTrigger>
-          <form action={() => deleteAction(id)}>
-            <button
-              type="submit"
-              className="px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700"
-              onClick={handleConfirm}
-            >
-               {loading ? "Deleting..." : "Confirm"}
-            </button>
-          </form>
+          <button
+            type="button"
+            className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 text-sm font-medium transition cursor-pointer shadow-xs disabled:opacity-60"
+            onClick={handleConfirm}
+            disabled={loading}
+          >
+            {loading ? "Deleting..." : "Delete"}
+          </button>
         </div>
       </DialogContent>
     </Dialog>

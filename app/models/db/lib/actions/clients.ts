@@ -50,6 +50,8 @@ export async function addClient(formData: FormData): Promise<clientsData> {
     [name, name_ar, image]
   );
 
+  revalidatePath("/admin/dashboard/clients");
+  revalidatePath("/");
   return result.rows[0];
 }
 
@@ -110,6 +112,8 @@ export async function editClient(data: {
   );
 
   if (!result.rows[0]) throw new Error("Client not found or update failed");
+  revalidatePath("/admin/dashboard/clients");
+  revalidatePath("/");
   return result.rows[0];
 }
 
@@ -132,5 +136,7 @@ export async function deleteClient(id: string) {
   }
 
   await pool.query(`DELETE FROM clients WHERE id = $1`, [id]);
+  revalidatePath("/admin/dashboard/clients");
   revalidatePath("/clients");
+  revalidatePath("/");
 }

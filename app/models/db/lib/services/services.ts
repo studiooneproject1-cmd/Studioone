@@ -3,13 +3,11 @@ import { servicesData } from "@/types/index";
 
 type Locale = "en" | "ar";
 
-// جلب كل الخدمات
 export const getAllServices = async (): Promise<servicesData[]> => {
   const result = await pool.query<servicesData>("SELECT * FROM services");
   return result.rows;
 };
 
-// جلب كل الخدمات حسب اللغة
 export const getServicesByLocale = async (
   locale: Locale
 ): Promise<servicesData[]> => {
@@ -25,7 +23,6 @@ export const getServicesByLocale = async (
   }));
 };
 
-// جلب خدمة واحدة حسب ID ولغة المستخدم
 export const getServiceByIdByLocale = async (
   id: string,
   locale: Locale

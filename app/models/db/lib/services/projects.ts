@@ -3,7 +3,6 @@ import { categoryWithProject } from "@/types/index";
 
 type Locale = "en" | "ar";
 
-// جلب كل المشاريع مع معلومات التصنيف
 export const getAllProjects = async (): Promise<categoryWithProject[]> => {
   const query = `
     SELECT
@@ -32,7 +31,6 @@ export const getAllProjects = async (): Promise<categoryWithProject[]> => {
   return result.rows;
 };
 
-// جلب المشاريع مترجمة حسب اللغة مع الاحتفاظ بالحقول الأصلية
 export const getProjectsByLocale = async (locale: Locale): Promise<categoryWithProject[]> => {
   const rows = await getAllProjects();
 
@@ -44,19 +42,22 @@ export const getProjectsByLocale = async (locale: Locale): Promise<categoryWithP
   }));
 };
 
-// تنسيق المشاريع حسب التصنيف وإضافة تبويب "All"
 export const formatCategories = (
   data: categoryWithProject[],
   locale: Locale
 ) => {
   const map = new Map<
     string,
-    { name: string; cards: { id: number; title: string; image: string }[] }
+    { id: string; name: string; cards: { id: number; title: string; image: string }[] }
   >();
 
   data.forEach((row) => {
     if (!map.has(row.category_name)) {
-      map.set(row.category_name, { name: row.category_name, cards: [] });
+      map.set(row.category_name, {
+        id: row.category_id != null ? String(row.category_id) : "",
+        name: row.category_name,
+        cards: [],
+      });
     }
     if (row.project_id) {
       map.get(row.category_name)!.cards.push({
@@ -78,7 +79,7 @@ export const formatCategories = (
   const allName = locale === "ar" ? "الكل" : "All";
 
   return [
-    { name: allName, cards: allCards },
+    { id: "all", name: allName, cards: allCards },
     ...Array.from(map.values()),
   ];
 };
