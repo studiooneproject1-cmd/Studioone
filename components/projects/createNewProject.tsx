@@ -142,7 +142,7 @@ export default function AddProjectForm({ action, categories }: Props) {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div className="space-y-1.5">
                 <label className="text-sm font-medium text-gray-700">
-                  <span className="text-red-500">*</span> Title (English)
+                  Title (English)
                 </label>
                 <input
                   type="text"
@@ -151,13 +151,13 @@ export default function AddProjectForm({ action, categories }: Props) {
                   value={form.title}
                   onChange={handleInputChange}
                   className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 bg-white text-gray-900 text-sm focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 outline-hidden transition shadow-2xs"
-                  required
+
                 />
               </div>
 
               <div className="space-y-1.5">
                 <label className="text-sm font-medium text-gray-700">
-                  <span className="text-red-500">*</span> Title (Arabic)
+                  Title (Arabic)
                 </label>
                 <input
                   type="text"
@@ -167,7 +167,6 @@ export default function AddProjectForm({ action, categories }: Props) {
                   value={form.title_ar}
                   onChange={handleInputChange}
                   className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 bg-white text-gray-900 text-sm focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 outline-hidden transition shadow-2xs"
-                  required
                 />
               </div>
             </div>
@@ -181,7 +180,7 @@ export default function AddProjectForm({ action, categories }: Props) {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div className="space-y-1.5">
                 <label className="text-sm font-medium text-gray-700">
-                  <span className="text-red-500">*</span> Description (English)
+                  Description (English)
                 </label>
                 <textarea
                   name="description"
@@ -190,13 +189,12 @@ export default function AddProjectForm({ action, categories }: Props) {
                   value={form.description}
                   onChange={handleInputChange}
                   className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 bg-white text-gray-900 text-sm focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 outline-hidden transition resize-y shadow-2xs"
-                  required
                 />
               </div>
 
               <div className="space-y-1.5">
                 <label className="text-sm font-medium text-gray-700">
-                  <span className="text-red-500">*</span> Description (Arabic)
+                  Description (Arabic)
                 </label>
                 <textarea
                   dir="rtl"
@@ -206,7 +204,6 @@ export default function AddProjectForm({ action, categories }: Props) {
                   value={form.description_ar}
                   onChange={handleInputChange}
                   className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 bg-white text-gray-900 text-sm focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 outline-hidden transition resize-y shadow-2xs"
-                  required
                 />
               </div>
             </div>
@@ -308,9 +305,8 @@ export default function AddProjectForm({ action, categories }: Props) {
       {/* TOAST NOTIFICATION */}
       {toast && (
         <div
-          className={`fixed bottom-5 right-5 z-50 px-5 py-3 rounded-lg shadow-lg text-white font-medium transition-all duration-300 ${
-            toast.type === "success" ? "bg-green-600" : "bg-red-600"
-          }`}
+          className={`fixed bottom-5 right-5 z-50 px-5 py-3 rounded-lg shadow-lg text-white font-medium transition-all duration-300 ${toast.type === "success" ? "bg-green-600" : "bg-red-600"
+            }`}
         >
           {toast.message}
         </div>

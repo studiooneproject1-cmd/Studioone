@@ -13,22 +13,33 @@ import { getSlidersByLocale } from "@/app/models/db/lib/services/sliders";
 import { getServicesByLocale } from "@/app/models/db/lib/services/services";
 import { getPostByLocale } from "@/app/models/db/lib/services/posts";
 import { getProjectsByLocale } from "@/app/models/db/lib/services/projects";
-import { PAGE_METADATA } from "@/lib/constants/metadata";
+import { getPageMetadata } from "@/lib/constants/metadata";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+
+export const revalidate = 3600;
+import { JsonLd } from "@/components/seo/JsonLd";
+import {
+  buildBreadcrumbJsonLd,
+  buildOrganizationLocalBusinessJsonLd,
+} from "@/lib/seo/structured-data";
 
 type Locale = "en" | "ar";
 
 interface PageProps {
-  params: {
+  params: Promise<{
     locale: Locale;
-  };
+  }>;
 }
 
-export const generateMetadata = () => {
-  return PAGE_METADATA.home;
-};
+export async function generateMetadata({ params }: PageProps) {
+  const { locale } = await params;
+  return getPageMetadata(locale, "home", "/");
+}
 
 export default async function Page({ params }: PageProps) {
   const { locale } =await params;
+  setRequestLocale(locale);
+  const t = await getTranslations("header");
   const Sliderdata = await getSlidersByLocale(locale);
   const ServicesData = await getServicesByLocale(locale);
   const vision = await getPostByLocale("our vision", locale);
@@ -37,7 +48,11 @@ export default async function Page({ params }: PageProps) {
 
   return (
     <div className="w-full">
-      <Section image={Image1.src} className="min-h-screen py-16 md:py-0 flex items-center justify-center">
+      <JsonLd data={buildOrganizationLocalBusinessJsonLd(locale)} />
+      <JsonLd
+        data={buildBreadcrumbJsonLd(locale, [{ name: t("home"), path: "/" }])}
+      />
+      <Section image={Image1.src} priority className="min-h-screen py-16 md:py-0 flex items-center justify-center">
         <SwiperComponent Sliderdata={Sliderdata} />
       </Section>
 

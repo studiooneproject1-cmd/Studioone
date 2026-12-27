@@ -8,8 +8,18 @@ const handleI18nRouting = createMiddleware(routing);
 const protectedRoutes = ["/admin/dashboard"];
 const adminRoutes = ["/admin/dashboard"];
 const authRoutes = ["/login", "/register"];
+const englishOnlyRoutes = ["/admin", "/login", "/register"];
 
 export async function middleware(req: NextRequest) {
+  const { nextUrl } = req;
+
+  if (nextUrl.pathname.startsWith("/ar/")) {
+    const pathWithoutAr = nextUrl.pathname.replace(/^\/ar/, "") || "/";
+    if (englishOnlyRoutes.some((route) => pathWithoutAr === route || pathWithoutAr.startsWith(`${route}/`))) {
+      return NextResponse.redirect(new URL(`${pathWithoutAr}${nextUrl.search}`, req.url));
+    }
+  }
+
   const i18nResponse = handleI18nRouting(req);
   if (i18nResponse) {
     if (i18nResponse.redirected || i18nResponse.headers.get("location")) {
@@ -18,34 +28,35 @@ export async function middleware(req: NextRequest) {
   }
 
   const token = await getToken({ req, secret: process.env.NEXTAUTH_SECRET });
-  const { nextUrl } = req;
 
-  const pathWithoutLocale = nextUrl.pathname.replace(/^\/(en|ar)/, "");
+  const localeMatch = nextUrl.pathname.match(/^\/(en|ar)(\/|$)/);
+  const localePrefix = localeMatch?.[1] === "ar" ? "/ar" : "";
+  const pathWithoutLocale = nextUrl.pathname.replace(/^\/(en|ar)/, "") || "/";
 
   const isLoggedIn = !!token;
   const role = token?.role;
 
-   const isOnProtectedRoute = protectedRoutes.some(route => pathWithoutLocale.startsWith(route));
-const isAdminRoutes = adminRoutes.some(route => pathWithoutLocale.startsWith(route));
-const isOnAuthRoute = authRoutes.some(route => pathWithoutLocale.startsWith(route));
+  const isOnProtectedRoute = protectedRoutes.some(route => pathWithoutLocale.startsWith(route));
+  const isAdminRoutes = adminRoutes.some(route => pathWithoutLocale.startsWith(route));
+  const isOnAuthRoute = authRoutes.some(route => pathWithoutLocale.startsWith(route));
 
- if (isOnProtectedRoute && !isLoggedIn) {
+  if (isOnProtectedRoute && !isLoggedIn) {
     let callbackURL = nextUrl.pathname;
     if (nextUrl.search) callbackURL += nextUrl.search;
     const encodedCallbackURL = encodeURIComponent(callbackURL);
 
     return NextResponse.redirect(
-      new URL(`/?callbackURL=${encodedCallbackURL}`, req.url)
+      new URL(`${localePrefix}/?callbackURL=${encodedCallbackURL}`, req.url)
     );
   }
-  
+
 
   if (isOnAuthRoute && isLoggedIn) {
     return NextResponse.redirect(new URL("/admin/dashboard", req.url));
   }
 
   if (isAdminRoutes && isLoggedIn && role !== "admin") {
-    return NextResponse.redirect(new URL("/", req.url));
+    return NextResponse.redirect(new URL(`${localePrefix}/`, req.url));
   }
 
   return i18nResponse ?? NextResponse.next();

@@ -1,6 +1,6 @@
 import Section from "@/components/sections/section1";
 import Image1 from "@/public/hero-overlay.png";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import ArrowsComponent from "@/components/arrows-component";
 
 import { getTranslations } from "next-intl/server";

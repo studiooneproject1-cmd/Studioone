@@ -3,7 +3,7 @@ import Section from "@/components/sections/section1";
 import Image3 from "@/public/background1.jpg";
 import ArrowButton from '../arrowButton';
 import { useTranslations } from 'next-intl';
-import Link from 'next/link';
+import { Link } from "@/i18n/navigation";
 
 export default function ContactUs() {
   const t = useTranslations("contacts");

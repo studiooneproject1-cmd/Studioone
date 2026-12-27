@@ -2,8 +2,12 @@
 
 import { Inter, Cairo } from "next/font/google";
 
-const inter = Inter({ subsets: ["latin"] });
-const cairo = Cairo({ subsets: ["arabic"], weight: ["400", "700"] });
+const inter = Inter({ subsets: ["latin"], display: "swap" });
+const cairo = Cairo({
+  subsets: ["arabic"],
+  weight: ["400", "700"],
+  display: "swap",
+});
 
 export default function FontSwitcher({
   children,

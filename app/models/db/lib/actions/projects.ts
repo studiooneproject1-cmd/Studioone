@@ -51,7 +51,7 @@ export async function addProject(formData: FormData): Promise<ProjectData> {
   const category_name = formData.get("category_name")?.toString().trim() || "";
   const is_recent = formData.get("is_recent") === "true" ? true : false;
 
-  if (!title || !title_ar || !description || !description_ar || !image || !category_name)
+  if (!image || !category_name)
     throw new Error("All required fields must be provided");
 
 
@@ -100,10 +100,10 @@ export async function getProjectById(id: string): Promise<ProjectData> {
 
 export async function editProject(data: {
   id: string;
-  title: string;
-  title_ar: string;
-  description: string;
-  description_ar: string;
+  title?: string;
+  title_ar?: string;
+  description?: string;
+  description_ar?: string;
   image?: string | null;
   category_name?: string;
   is_recent?: boolean;
@@ -123,10 +123,16 @@ export async function editProject(data: {
     throw new Error("Invalid token");
   }
 
-  const { id, title, title_ar, description, description_ar, image, category_name, is_recent } = data;
-
-  if (!title || !title_ar || !description || !description_ar)
-    throw new Error("All required fields must be provided");
+  const {
+    id,
+    title = "",
+    title_ar = "",
+    description = "",
+    description_ar = "",
+    image,
+    category_name,
+    is_recent,
+  } = data;
 
   let category_id: string | null = null;
   if (category_name) {

@@ -57,16 +57,23 @@ export const projectsColumns: ColumnDef<ProjectData>[] = [
       </button>
     ),
     cell: ({ row }) => {
-      const title = row.original.title;
-      const title_ar = row.original.title_ar;
+      const title = row.original.title?.trim();
+      const title_ar = row.original.title_ar?.trim();
+      if (!title && !title_ar) {
+        return <span className="text-gray-400 italic text-xs">No title</span>;
+      }
       return (
         <div className="flex flex-col gap-0.5">
-          <span className="text-gray-900 font-semibold text-sm">{title}</span>
+          {title && (
+            <span className="text-gray-900 font-semibold text-sm">{title}</span>
+          )}
           {title_ar && (
             <span className="text-gray-500 text-xs" dir="rtl">
               {title_ar}
             </span>
           )}
+
+
         </div>
       );
     },
@@ -106,7 +113,10 @@ export const projectsColumns: ColumnDef<ProjectData>[] = [
       </button>
     ),
     cell: ({ row }) => {
-      const text = row.getValue("description") as string;
+      const text = (row.getValue("description") as string | null)?.trim();
+      if (!text) {
+        return <span className="text-gray-400 italic text-xs">No description</span>;
+      }
       return (
         <div className="text-gray-600 line-clamp-2 max-w-[260px] text-xs leading-relaxed">
           {text}

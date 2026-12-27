@@ -7,7 +7,6 @@
     "projects": "Projects",
     "contact": "Contact"
   },
-
   "footer": {
     "ctaText": "Start Your Customer Journey With Us.",
     "contactUs": "Contact Us",
@@ -27,7 +26,6 @@
     "address": "Amman, Wasfi Al-Tal St. Maraqa Spaces Complex No. 335, 1st Floor, Office No.2",
     "rights": "All rights reserved."
   },
-
   "process": {
     "sectionTitle": "Our Process",
     "sectionSubtitle": "Discover how we work for you",
@@ -62,78 +60,108 @@
       }
     }
   },
-
   "contactUs": {
     "sectionTitle": "Contact Us",
     "sectionSubtitle": "Start Your Customer Journey With Us.",
     "buttonText": "Get Started"
   },
-    "ServicesCard": {
+  "ServicesCard": {
     "readMore": "Read More"
   },
   "whatsNewSection": {
-  "title": "What's New",
-  "subtitle": "Recent Work We Have Done"
-},
- "ourClients": {
+    "title": "What's New",
+    "subtitle": "Recent Work We Have Done"
+  },
+  "ourClients": {
     "title": "Our Clients",
     "subtitle": "We have worked with a wide range of clients, from residential to commercial projects."
   },
-   "ourServices": {
+  "ourServices": {
     "title": "Services",
     "subtitle": "We provide the best engineering office services."
   },
-   "CategoriesSection": {
+  "CategoriesSection": {
     "title": "Projects",
     "subtitle": "Recent Work We Have Done",
     "noProjects": "No projects available.",
     "noCategoryProjects": "No projects in this category.",
     "readMore": "Read More"
   },
-    "header": {
+  "header": {
     "aboutUsTitle": "About Us",
     "aboutUsDescription": "We provide the best engineering office services.",
-     "home": "Home",
-       "servicesTitle": "Services",
-  "servicesDescription": "We provide the best engineering office services.",
+    "home": "Home",
+    "servicesTitle": "Services",
+    "servicesDescription": "We provide the best engineering office services.",
     "missionVisionTitle": "Mission & Vision",
-  "missionVisionDescription": "We provide the best engineering office services.",
+    "missionVisionDescription": "We provide the best engineering office services.",
     "projectsTitle": "What's New",
-  "projectsDescription": "Recent Work We Have Done",
-   "contactTitle": "Contact Us",
-  "contactDescription": "Start Your Customer Journey With Us.",
-  "projects":"Projects",
-  "project":"Project",
-  "services":"Services",
-  "categories":"Categories"
+    "projectsDescription": "Recent Work We Have Done",
+    "contactTitle": "Contact Us",
+    "contactDescription": "Start Your Customer Journey With Us.",
+    "projects": "Projects",
+    "project": "Project",
+    "services": "Services",
+    "categories": "Categories"
   },
-"contacts": {
-  "sectionTitle": "Contact Us",
-  "sectionSubtitle": "Start Your Customer Journey With Us.",
-  "buttonText": "Get Started",
-  "locationTitle": "Location :",
-  "locationText": "Amman Wasfi Al-Tal St. Maraqa Spaces Complex No. 335 1st Floor Office No.2",
-  "onlineChannelsTitle": "Online Channels",
-  "onlineChannelsText": "info@studioonejo.com",
-  "phoneTitle": "Phone :",
-  "phoneText": "00962799773512\n00962799742085"
-},
-"contactForm":{
-  "imageAlt": "Contact",
-  "title": "Contact Us",
-  "firstName": "First Name",
-  "lastName": "Last Name",
-  "phone": "Phone Number",
-  "email": "Email Address",
-  "message": "Message",
-  "send": "Send"
-},
+  "contacts": {
+    "sectionTitle": "Contact Us",
+    "sectionSubtitle": "Start Your Customer Journey With Us.",
+    "buttonText": "Get Started",
+    "locationTitle": "Location :",
+    "locationText": "Amman Wasfi Al-Tal St. Maraqa Spaces Complex No. 335 1st Floor Office No.2",
+    "onlineChannelsTitle": "Online Channels",
+    "onlineChannelsText": "info@studioonejo.com",
+    "phoneTitle": "Phone :",
+    "phoneText": "00962799773512\n00962799742085"
+  },
+  "contactForm": {
+    "imageAlt": "Contact",
+    "title": "Contact Us",
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "phone": "Phone Number",
+    "email": "Email Address",
+    "message": "Message",
+    "send": "Send"
+  },
   "thankYou": {
     "title": "Thank you for contacting us!",
     "message": "We will get back to you shortly.",
     "backButton": "Go To Home"
+  },
+  "seo": {
+    "siteName": "Studio One",
+    "defaultDescription": "Studio One is a leading interior design and engineering office in Amman, Jordan, delivering residential and commercial design, 3D visualization, and turnkey fit-out.",
+    "pages": {
+      "home": {
+        "title": "Interior Design & Engineering Office in Jordan",
+        "description": "Studio One is an interior design and engineering office in Amman, Jordan, specializing in luxury residential, commercial, and office interiors, 3D rendering, and turnkey execution."
+      },
+      "about": {
+        "title": "About Us",
+        "description": "Learn about Studio One, a trusted interior design and engineering office in Amman, Jordan, crafting functional and refined residential and commercial spaces."
+      },
+      "services": {
+        "title": "Interior Design & Engineering Services",
+        "description": "Explore Studio One's services in Amman, Jordan: interior architecture, 3D visualization, material selection, project management, and turnkey fit-out."
+      },
+      "projects": {
+        "title": "Our Projects",
+        "description": "Browse Studio One's portfolio of residential, villa, office, and commercial interior design and engineering projects across Jordan."
+      },
+      "contact": {
+        "title": "Contact Us",
+        "description": "Contact Studio One in Amman, Jordan to discuss your residential or commercial interior design, renovation, or engineering project."
+      },
+      "mission": {
+        "title": "Mission & Vision",
+        "description": "Discover Studio One's mission and vision to create timeless, functional interior spaces in Jordan through engineering precision and creative design."
+      }
+    },
+    "dynamic": {
+      "projectFallback": "Explore {name} by Studio One — interior design and engineering execution in Jordan.",
+      "serviceFallback": "Discover {name} at Studio One — professional interior design and engineering services in Amman, Jordan."
+    }
   }
-  
-  
-  
 }

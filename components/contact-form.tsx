@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
 import Image from "next/image";
-import Picture1 from "@/public/Picture1.png";
+import Picture1 from "@/public/Picture1.webp";
 import { useTranslations } from "next-intl";
 
 export default function ContactForm() {
@@ -15,6 +15,7 @@ export default function ContactForm() {
           alt={t("imageAlt") || "Contact"}
           className="rounded-lg object-cover"
           fill
+          sizes="(max-width: 768px) 100vw, 33vw"
         />
       </div>
 

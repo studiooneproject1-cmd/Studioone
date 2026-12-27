@@ -1,5 +1,9 @@
+import type { Metadata } from "next";
 import { SidebarProvider, SidebarTrigger, SidebarInset } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/app-sidebar";
+import { NOINDEX_METADATA } from "@/lib/constants/metadata";
+
+export const metadata: Metadata = NOINDEX_METADATA;
 
 export default async function Layout({ children }: { children: React.ReactNode }) {
   return (

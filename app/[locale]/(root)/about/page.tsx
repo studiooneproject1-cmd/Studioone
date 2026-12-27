@@ -5,25 +5,39 @@ import AboutUs from "@/components/page-sections/about-us";
 import OurClients from "@/components/page-sections/our-clients";
 import { getClientsByLocale } from "@/app/models/db/lib/services/clients";
 import { getPostByLocale } from "@/app/models/db/lib/services/posts";
-import { getTranslations } from "next-intl/server";
-import { PAGE_METADATA } from "@/lib/constants/metadata";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+
+export const revalidate = 3600;
+import { getPageMetadata } from "@/lib/constants/metadata";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildBreadcrumbJsonLd } from "@/lib/seo/structured-data";
 
 type Locale = "en" | "ar";
 
 interface PageProps {
-  params: { locale: Locale };
+  params: Promise<{ locale: Locale }>;
 }
 
-export const metadata = PAGE_METADATA.about;
+export async function generateMetadata({ params }: PageProps) {
+  const { locale } = await params;
+  return getPageMetadata(locale, "about", "/about");
+}
 
 export default async function page({ params }: PageProps) {
-  const { locale } =await params;
+  const { locale } = await params;
+  setRequestLocale(locale);
   const t = await getTranslations("header");
   const about = await getPostByLocale("about us", locale);
   const clientsData = await getClientsByLocale(locale);
 
   return (
     <div>
+      <JsonLd
+        data={buildBreadcrumbJsonLd(locale, [
+          { name: t("home"), path: "/" },
+          { name: t("aboutUsTitle"), path: "/about" },
+        ])}
+      />
       <Header
         title={t("aboutUsTitle")}
         description={t("aboutUsDescription")}

@@ -2,7 +2,7 @@ import React from "react";
 import Image from "next/image";
 import type { categoryWithProject } from "@/types/index";
 import ProjectCircle from "./projectCircle";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 
 interface ProjectCardProps {
   project: categoryWithProject;

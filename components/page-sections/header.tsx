@@ -1,22 +1,22 @@
 import Section from "@/components/sections/section1";
 import Image1 from "@/public/hero-overlay.png";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import ArrowsComponent from "@/components/arrows-component";
 
 interface HeaderProps {
   title: string;
   description: string;
-  link: string; // link should be a string
-  homeText: string; // أضفنا prop للترجمة
+  link: string;
+  homeText: string;
 }
 
 export default function Header({ title, description, link, homeText }: HeaderProps) {
   return (
     <div>
-   <Section
-  image={Image1.src}
-  className="flex items-center justify-center md:p-28 px-8 py-28 relative z-1"
->
+      <Section
+        image={Image1.src}
+        className="flex items-center justify-center md:p-28 px-8 py-28 relative z-1"
+      >
 
         <div className="text-white text-center flex flex-col items-center max-w-lg">
           <h1 className="text-5xl font-bold mb-4 our-services-header">{title}</h1>

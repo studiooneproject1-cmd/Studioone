@@ -7,11 +7,11 @@ export const routing = defineRouting({
   // اللغة الافتراضية
   defaultLocale: 'en',
 
-  // دوماً نضيف البريفكس بالـ URL
-  localePrefix: 'never',
+  // إضافة البريفكس للغات غير الافتراضية فقط (en بدون /en، ar مع /ar)
+  localePrefix: 'as-needed',
 
-  // تمكين اكتشاف اللغة تلقائياً من الكوكي أو الـ accept-language
-  localeDetection: true,
+  // تعطيل التحويل التلقائي للغة حسب المتصفح لضمان فهرسة / للإنجليزية و /ar للعربية
+  localeDetection: false,
 
   // كوكي لتذكر لغة المستخدم، مدة سنة
   localeCookie: {

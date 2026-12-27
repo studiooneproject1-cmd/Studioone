@@ -1,6 +1,6 @@
 import React from 'react'
 import ArrowButton from './arrowButton'
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import type { postData } from "@/types/index"
 
 interface OurVisionTextProps {
