@@ -1,5 +1,4 @@
 import React, { ReactNode } from "react";
-import Image from "next/image";
 
 interface SectionProps {
   image: string;
@@ -12,21 +11,19 @@ export default function Section({
   image,
   children,
   className = "",
-  priority = false,
 }: SectionProps) {
   return (
-    <section className={`relative w-full overflow-hidden bg-black ${className}`}>
-      <Image
-        src={image}
-        alt=""
-        fill
-        priority={priority}
-        sizes="100vw"
-        className="object-cover object-center"
-      />
-
+    <section
+      className={`relative w-full ${className}`}
+      style={{
+        backgroundImage: `url(${image})`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundColor: "black",
+      }}
+    >
       {/* Overlay */}
-      <div className="absolute inset-0 bg-[#1F1F21] opacity-85" />
+      <div className="absolute inset-0 bg-[#1F1F21] opacity-85"></div>
 
       {/* Content */}
       <div className="relative z-10 flex items-center justify-center w-full h-full">
