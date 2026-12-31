@@ -22,6 +22,13 @@ interface SessionWithToken {
   };
 }
 
+function revalidatePostPaths() {
+  revalidatePath("/[locale]", "page");
+  revalidatePath("/[locale]/about", "page");
+  revalidatePath("/[locale]/mission-vision", "page");
+  revalidatePath("/[locale]/admin/dashboard/posts", "page");
+}
+
 
 export async function addPost(formData: FormData): Promise<postData> {
   const session = (await getServerSession(authOptions)) as SessionWithToken;
@@ -87,6 +94,7 @@ export async function addPost(formData: FormData): Promise<postData> {
     ]
   );
 
+  revalidatePostPaths();
   return result.rows[0];
 }
 
@@ -200,6 +208,7 @@ export async function editPost(data: {
 
   if (!result.rows[0]) throw new Error("Post not found or update failed");
 
+  revalidatePostPaths();
   return result.rows[0];
 }
 
@@ -223,5 +232,5 @@ export async function deletePost(id: string) {
   }
 
   await pool.query(`DELETE FROM posts WHERE id = $1`, [id]);
-  revalidatePath("/posts");
+  revalidatePostPaths();
 }

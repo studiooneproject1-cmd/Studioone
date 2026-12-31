@@ -22,6 +22,13 @@ interface SessionWithToken {
   };
 }
 
+function revalidateServicePaths() {
+  revalidatePath("/[locale]", "page");
+  revalidatePath("/[locale]/services", "page");
+  revalidatePath("/[locale]/services/[id]", "page");
+  revalidatePath("/[locale]/admin/dashboard/services", "page");
+}
+
 export async function addService(formData: FormData): Promise<servicesData> {
   const session = (await getServerSession(authOptions)) as SessionWithToken;
   if (!session?.user?.token) throw new Error("Unauthorized");
@@ -77,6 +84,7 @@ export async function addService(formData: FormData): Promise<servicesData> {
     ]
   );
 
+  revalidateServicePaths();
   return result.rows[0];
 }
 
@@ -176,6 +184,7 @@ export async function editService(data: {
 
   if (!result.rows[0]) throw new Error("Service not found or update failed");
 
+  revalidateServicePaths();
   return result.rows[0];
 }
 
@@ -198,5 +207,5 @@ export async function deleteService(id: string) {
   }
 
   await pool.query(`DELETE FROM services WHERE id = $1`, [id]);
-  revalidatePath("/services");
+  revalidateServicePaths();
 }

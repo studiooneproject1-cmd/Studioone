@@ -52,7 +52,7 @@ export function buildOrganizationLocalBusinessJsonLd(locale: SiteLocale) {
       ? "ستوديو ون مكتب هندسي متخصص في التصميم الداخلي والديكور وإدارة وتنفيذ المشاريع السكنية والتجارية في عمّان، الأردن."
       : "Studio One is an interior design and engineering office in Amman, Jordan, specializing in residential and commercial interiors, 3D visualization, and turnkey fit-out.",
     email: "info@studioonejo.com",
-    telephone: ["+962799773512", "+962799742085"],
+    telephone: ["+962798633345", "+962799773512"],
     address: {
       "@type": "PostalAddress",
       streetAddress: isAr

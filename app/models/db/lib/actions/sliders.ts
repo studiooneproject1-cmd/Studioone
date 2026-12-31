@@ -22,6 +22,11 @@ interface SessionWithToken {
   };
 }
 
+function revalidateSliderPaths() {
+  revalidatePath("/[locale]", "page");
+  revalidatePath("/[locale]/admin/dashboard/slider", "page");
+}
+
 export async function addSlider(formData: FormData): Promise<slidersData> {
   const session = (await getServerSession(authOptions)) as SessionWithToken;
   if (!session?.user?.token) throw new Error("Unauthorized");
@@ -79,6 +84,7 @@ export async function addSlider(formData: FormData): Promise<slidersData> {
     ]
   );
 
+  revalidateSliderPaths();
   return result.rows[0];
 }
 
@@ -174,6 +180,7 @@ export async function editSlider(data: {
 
   if (!result.rows[0]) throw new Error("Slider not found or update failed");
 
+  revalidateSliderPaths();
   return result.rows[0];
 }
 
@@ -195,5 +202,5 @@ export async function deleteSlider(id: string) {
   }
 
   await pool.query(`DELETE FROM sliders WHERE id = $1`, [id]);
-  revalidatePath("/sliders");
+  revalidateSliderPaths();
 }

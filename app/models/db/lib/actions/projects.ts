@@ -24,6 +24,13 @@ interface SessionWithToken {
   };
 }
 
+function revalidateProjectPaths() {
+  revalidatePath("/[locale]", "page");
+  revalidatePath("/[locale]/projects", "page");
+  revalidatePath("/[locale]/projects/[id]", "page");
+  revalidatePath("/[locale]/admin/dashboard/projects", "page");
+}
+
 
 
 export async function addProject(formData: FormData): Promise<ProjectData> {
@@ -73,6 +80,7 @@ export async function addProject(formData: FormData): Promise<ProjectData> {
   );
 
 
+  revalidateProjectPaths();
   return result.rows[0];
 }
 
@@ -156,6 +164,7 @@ export async function editProject(data: {
   );
 
   if (!result.rows[0]) throw new Error("Project not found or update failed");
+  revalidateProjectPaths();
   return result.rows[0];
 }
 
@@ -176,7 +185,7 @@ export async function deleteProject(id: string) {
   }
 
   await pool.query(`DELETE FROM projects WHERE id = $1`, [id]);
-  revalidatePath("/projects");
+  revalidateProjectPaths();
 }
 
 

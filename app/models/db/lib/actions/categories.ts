@@ -22,6 +22,15 @@ interface SessionWithToken {
   };
 }
 
+function revalidateCategoryPaths() {
+  revalidatePath("/[locale]", "page");
+  revalidatePath("/[locale]/projects", "page");
+  revalidatePath("/[locale]/projects/[id]", "page");
+  revalidatePath("/[locale]/admin/dashboard/categories", "page");
+  revalidatePath("/[locale]/admin/dashboard/projects", "page");
+  revalidatePath("/[locale]/admin/dashboard/slider", "page");
+}
+
 async function verifyAdmin(): Promise<UserPayload> {
   const session = (await getServerSession(authOptions)) as SessionWithToken;
   if (!session?.user?.token) throw new Error("Unauthorized");
@@ -66,10 +75,7 @@ export async function addCategory(formData: FormData): Promise<CategoryData> {
     [name, name_ar]
   );
 
-  revalidatePath("/admin/dashboard/categories");
-  revalidatePath("/projects");
-  revalidatePath("/admin/dashboard/projects");
-  revalidatePath("/admin/dashboard/slider");
+  revalidateCategoryPaths();
 
   return result.rows[0];
 }
@@ -115,10 +121,7 @@ export async function editCategory(data: {
 
   if (!result.rows[0]) throw new Error("Category not found or update failed");
 
-  revalidatePath("/admin/dashboard/categories");
-  revalidatePath("/projects");
-  revalidatePath("/admin/dashboard/projects");
-  revalidatePath("/admin/dashboard/slider");
+  revalidateCategoryPaths();
 
   return result.rows[0];
 }
@@ -141,8 +144,5 @@ export async function deleteCategory(id: string): Promise<void> {
 
   await pool.query(`DELETE FROM categories WHERE id = $1`, [id]);
 
-  revalidatePath("/admin/dashboard/categories");
-  revalidatePath("/projects");
-  revalidatePath("/admin/dashboard/projects");
-  revalidatePath("/admin/dashboard/slider");
+  revalidateCategoryPaths();
 }

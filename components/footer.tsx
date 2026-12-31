@@ -29,8 +29,8 @@ export default function Footer() {
 
   const contactInfo = [
     { icon: faEnvelope, text: t("email"), href: "mailto:info@example.com" },
-    { icon: faPhone, text: t("phone1"), href: "tel:+1234567890" },
-    { icon: faPhone, text: t("phone2"), href: "tel:+0987654321" },
+    { icon: faPhone, text: t("phone1"), href: "tel:+962798633345" },
+    { icon: faPhone, text: t("phone2"), href: "tel:+962799773512" },
     { icon: faMapMarkerAlt, text: t("address"), href: "#" }
   ];
 

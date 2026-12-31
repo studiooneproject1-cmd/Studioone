@@ -3,6 +3,7 @@ import { SidebarProvider, SidebarTrigger, SidebarInset } from "@/components/ui/s
 import { AppSidebar } from "@/components/app-sidebar";
 import { NOINDEX_METADATA } from "@/lib/constants/metadata";
 
+export const dynamic = "force-dynamic";
 export const metadata: Metadata = NOINDEX_METADATA;
 
 export default async function Layout({ children }: { children: React.ReactNode }) {
