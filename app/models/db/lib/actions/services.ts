@@ -23,9 +23,13 @@ interface SessionWithToken {
 }
 
 function revalidateServicePaths() {
-  revalidatePath("/[locale]", "page");
-  revalidatePath("/[locale]/services", "page");
-  revalidatePath("/[locale]/services/[id]", "page");
+  revalidatePath("/[locale]/(root)/(home)", "page");
+  revalidatePath("/[locale]/(root)/services", "page");
+  revalidatePath("/[locale]/(root)/services/[id]", "page");
+  revalidatePath("/en");
+  revalidatePath("/ar");
+  revalidatePath("/en/services");
+  revalidatePath("/ar/services");
   revalidatePath("/[locale]/admin/dashboard/services", "page");
 }
 

@@ -23,7 +23,9 @@ interface SessionWithToken {
 }
 
 function revalidateSliderPaths() {
-  revalidatePath("/[locale]", "page");
+  revalidatePath("/[locale]/(root)/(home)", "page");
+  revalidatePath("/en");
+  revalidatePath("/ar");
   revalidatePath("/[locale]/admin/dashboard/slider", "page");
 }
 

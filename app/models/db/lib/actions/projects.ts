@@ -25,9 +25,13 @@ interface SessionWithToken {
 }
 
 function revalidateProjectPaths() {
-  revalidatePath("/[locale]", "page");
-  revalidatePath("/[locale]/projects", "page");
-  revalidatePath("/[locale]/projects/[id]", "page");
+  revalidatePath("/[locale]/(root)/(home)", "page");
+  revalidatePath("/[locale]/(root)/projects", "page");
+  revalidatePath("/[locale]/(root)/projects/[id]", "page");
+  revalidatePath("/en");
+  revalidatePath("/ar");
+  revalidatePath("/en/projects");
+  revalidatePath("/ar/projects");
   revalidatePath("/[locale]/admin/dashboard/projects", "page");
 }
 

@@ -23,8 +23,12 @@ interface SessionWithToken {
 }
 
 function revalidateClientPaths() {
-  revalidatePath("/[locale]", "page");
-  revalidatePath("/[locale]/about", "page");
+  revalidatePath("/[locale]/(root)/(home)", "page");
+  revalidatePath("/[locale]/(root)/about", "page");
+  revalidatePath("/en");
+  revalidatePath("/ar");
+  revalidatePath("/en/about");
+  revalidatePath("/ar/about");
   revalidatePath("/[locale]/admin/dashboard/clients", "page");
 }
 

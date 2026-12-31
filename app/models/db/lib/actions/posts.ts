@@ -23,9 +23,15 @@ interface SessionWithToken {
 }
 
 function revalidatePostPaths() {
-  revalidatePath("/[locale]", "page");
-  revalidatePath("/[locale]/about", "page");
-  revalidatePath("/[locale]/mission-vision", "page");
+  revalidatePath("/[locale]/(root)/(home)", "page");
+  revalidatePath("/[locale]/(root)/about", "page");
+  revalidatePath("/[locale]/(root)/mission-vision", "page");
+  revalidatePath("/en");
+  revalidatePath("/ar");
+  revalidatePath("/en/about");
+  revalidatePath("/ar/about");
+  revalidatePath("/en/mission-vision");
+  revalidatePath("/ar/mission-vision");
   revalidatePath("/[locale]/admin/dashboard/posts", "page");
 }
 
